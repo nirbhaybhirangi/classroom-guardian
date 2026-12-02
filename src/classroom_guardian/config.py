@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 from pathlib import Path
 from typing import Literal
 
@@ -111,3 +112,24 @@ def load_config(path: str | Path | None) -> GuardianConfig:
         raise FileNotFoundError(f"Rules config not found: {path}")
     data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
     return GuardianConfig.model_validate(data)
+
+
+def load_env_file(path: str | Path = ".env") -> dict[str, str]:
+    """Read ``KEY=VALUE`` lines from a .env file into ``os.environ`` (existing values win).
+
+    A tiny stand-in for python-dotenv so the core install stays small.
+    """
+    path = Path(path)
+    loaded: dict[str, str] = {}
+    if not path.exists():
+        return loaded
+    for raw in path.read_text(encoding="utf-8").splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, value = line.split("=", 1)
+        key, value = key.strip(), value.strip().strip("'\"")
+        if key and key not in os.environ:
+            os.environ[key] = value
+            loaded[key] = value
+    return loaded
