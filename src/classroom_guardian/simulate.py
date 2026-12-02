@@ -75,7 +75,7 @@ def _background() -> np.ndarray:
         for row in range(2):
             x, y = 260 + col * 120, 170 + row * 90
             cv2.rectangle(img, (x, y), (x + 70, y + 25), (120, 150, 180), -1)
-    cv2.putText(img, "SYNTHETIC SCENE", (WIDTH - 210, HEIGHT - 12),
+    cv2.putText(img, "SYNTHETIC SCENE", (WIDTH - 200, 125),
                 cv2.FONT_HERSHEY_SIMPLEX, 0.6, (90, 90, 90), 1, cv2.LINE_AA)  # fmt: skip
     return img
 

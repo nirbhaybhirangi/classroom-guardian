@@ -133,13 +133,14 @@ def draw_annotations(
     """Return a copy of ``frame`` with boxes, zones, alert banner and FPS drawn on it."""
     out = frame.copy()
     height, width = out.shape[:2]
-    scale = max(0.4, min(width, height) / 900)
+    scale = max(0.55, min(width, height) / 800)
     thickness = max(1, round(2 * scale))
 
     for zone in zones:
         pts = np.array([(x * width, y * height) for x, y in zone.polygon], dtype=np.int32)
         cv2.polylines(out, [pts], isClosed=True, color=(255, 200, 0), thickness=thickness)
-        _label(out, f"zone: {zone.name}", tuple(pts[0]), (255, 200, 0), scale)
+        corner = (int(pts[:, 0].min()) + 4, int(pts[:, 1].max()) - 6)
+        _label(out, f"zone: {zone.name}", corner, (255, 200, 0), scale)
 
     tracked = list(tracks)
     for track in tracked:
@@ -168,13 +169,15 @@ def draw_annotations(
     for alert in active:
         for box in alert.boxes:
             _box(out, box, ALERT_COLOR, thickness + 1)
-    line_h = int(30 * scale) + 6
+    line_h = int(28 * scale) + 8
     for i, alert in enumerate(active[:5]):
         text = f"ALERT {alert.type.upper()}: {alert.message}"
         _label(out, text, (8, 8 + line_h * (i + 1)), ALERT_COLOR, scale * 1.1, filled=True)
 
     if fps is not None:
-        _label(out, f"{fps:.1f} FPS", (8, height - 10), (255, 255, 255), scale, filled=True)
+        text = f"{fps:.1f} FPS"
+        (tw, _), _ = cv2.getTextSize(text, cv2.FONT_HERSHEY_SIMPLEX, scale * 0.8, 1)
+        _label(out, text, (width - tw - 16, height - 10), (255, 255, 255), scale, filled=True)
     return out
 
 
@@ -191,14 +194,15 @@ def _label(img, text, origin, color, scale, filled: bool = False) -> None:
     x, y = int(origin[0]), int(origin[1])
     font = cv2.FONT_HERSHEY_SIMPLEX
     thick = max(1, round(scale * 1.5))
-    (tw, th), base = cv2.getTextSize(text, font, scale * 0.7, thick)
+    size = scale * 0.8
+    (tw, th), base = cv2.getTextSize(text, font, size, thick)
     y = max(y, th + 4)
     if filled:
         cv2.rectangle(img, (x - 2, y - th - 4), (x + tw + 2, y + base), (0, 0, 0), -1)
     else:
         cv2.rectangle(img, (x, y - th - 4), (x + tw + 4, y), color, -1)
         color = (0, 0, 0)
-    cv2.putText(img, text, (x + 2, y - 2), font, scale * 0.7, color, thick, cv2.LINE_AA)
+    cv2.putText(img, text, (x + 2, y - 2), font, size, color, thick, cv2.LINE_AA)
 
 
 # -- pipeline ------------------------------------------------------------------
