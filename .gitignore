@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+
+# Environments
+.venv/
+.venv-*/
+.env
+
+# Models and training runs
+*.pt
+*.pth
+*.onnx
+*.engine
+runs/
+
+# Data and outputs
+data/
+outputs/
+events.db
+events.jsonl
+snapshots/
+*.mp4
+*.avi
+*.wav
+
+# Notebooks
+.ipynb_checkpoints/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
