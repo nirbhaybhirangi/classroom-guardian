@@ -1,0 +1,57 @@
+# Offline, bounding-box-aware augmentation for YOLO datasets.
+# Used by: guardian augment --src data/split/train --dst data/split/train_aug --copies 3
+#
+# Each entry is one albumentations transform, referred to by a short name
+# (see classroom_guardian/augment.py: TRANSFORMS). Every other key is passed to
+# the albumentations class as a keyword argument. "p" is the probability that the
+# transform is applied to a given copy.
+
+bbox:
+  min_visibility: 0.3     # drop a box if less than 30% of it is left in the image
+  min_area: 16            # ... or if it is smaller than 16 square pixels
+
+transforms:
+  # Geometry: the boxes are moved with the image.
+  - name: horizontal_flip
+    p: 0.5
+  - name: scale_rotate    # random zoom and a small camera tilt
+    scale: [0.85, 1.15]
+    rotate: [-8, 8]
+    rotate_method: ellipse
+    p: 0.5
+  - name: safe_crop       # random crop that never cuts a box out completely
+    erosion_rate: 0.0
+    p: 0.3
+
+  # Lighting and colour: classroom lights, windows, white balance.
+  - name: brightness_contrast
+    brightness_limit: [-0.3, 0.25]
+    contrast_limit: [-0.3, 0.25]
+    p: 0.6
+  - name: hue_saturation
+    hue_shift_limit: [-10, 10]
+    sat_shift_limit: [-30, 20]
+    val_shift_limit: [-20, 10]
+    p: 0.4
+  - name: low_light       # gamma > 1 darkens mid-tones (evening, lights off)
+    gamma_limit: [140, 220]
+    p: 0.25
+
+  # Camera quality: motion, focus and sensor noise.
+  - name: motion_blur
+    blur_limit: [3, 9]
+    p: 0.25
+  - name: gaussian_blur
+    blur_limit: [3, 5]
+    p: 0.15
+  - name: gaussian_noise
+    std_range: [0.02, 0.08]
+    p: 0.3
+
+  # CCTV degradation: low-resolution sensors and heavy compression.
+  - name: downscale
+    scale_range: [0.35, 0.7]
+    p: 0.25
+  - name: jpeg_compression
+    quality_range: [25, 60]
+    p: 0.4
