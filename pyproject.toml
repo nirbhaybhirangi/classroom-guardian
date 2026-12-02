@@ -33,6 +33,7 @@ dependencies = [
 [project.optional-dependencies]
 yolo = ["ultralytics>=8.1"]
 audio = ["sounddevice>=0.4.6", "soundfile>=0.12"]
+data = ["roboflow>=1.1"]
 dev = ["pytest>=8.0", "ruff>=0.5", "pre-commit>=3.5"]
 
 [project.scripts]

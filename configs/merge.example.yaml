@@ -1,0 +1,23 @@
+# Example merge config for `guardian merge` / scripts/merge_datasets.py.
+#
+# "classes" is the final class list (its order defines the class IDs).
+# Each source is a dataset folder with a data.yaml (Roboflow YOLOv8 exports have
+# one). "map" translates that dataset's class names to the final names; boxes of
+# classes that are not listed are dropped. The paths and names below are
+# placeholders: open each dataset's data.yaml to see its real class names.
+
+classes: [person, fall, fight, fire, smoke]
+
+sources:
+  - path: data/raw/fall-dataset
+    map:
+      fall: fall
+      person: person
+  - path: data/raw/fight-dataset
+    map:
+      fight: fight
+      violence: fight
+  - path: data/raw/fire-smoke-dataset
+    map:
+      fire: fire
+      smoke: smoke

@@ -1,0 +1,20 @@
+# Template Ultralytics dataset file. `guardian split` writes a real data.yaml
+# into its output folder; this template shows the layout after offline augmentation.
+#
+#   data/split/
+#     train/{images,labels}       80% (originals)
+#     train_aug/{images,labels}   originals + augmented copies (guardian augment)
+#     val/{images,labels}         10%
+#     test/{images,labels}        10%
+
+path: data/split
+train: train_aug/images   # use train/images to train without offline augmentation
+val: val/images
+test: test/images
+
+names:
+  0: person
+  1: fall
+  2: fight
+  3: fire
+  4: smoke
