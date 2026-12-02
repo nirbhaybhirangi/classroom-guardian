@@ -196,6 +196,7 @@ def _label(img, text, origin, color, scale, filled: bool = False) -> None:
     thick = max(1, round(scale * 1.5))
     size = scale * 0.8
     (tw, th), base = cv2.getTextSize(text, font, size, thick)
+    x = max(0, min(x, img.shape[1] - tw - 6))  # keep the label inside the image
     y = max(y, th + 4)
     if filled:
         cv2.rectangle(img, (x - 2, y - th - 4), (x + tw + 2, y + base), (0, 0, 0), -1)

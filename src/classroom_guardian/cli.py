@@ -58,10 +58,13 @@ def _rules_config(path: Path | None) -> GuardianConfig:
 
 
 def _print_summary(summary, db: Path | None) -> None:
-    typer.echo(
-        f"Processed {summary.frames} frames ({summary.detector_runs} detector runs) "
-        f"in {summary.elapsed_s:.1f}s = {summary.fps:.1f} FPS"
-    )
+    if summary.frames == 1:
+        typer.echo(f"Processed 1 image in {summary.elapsed_s:.1f}s (includes model warm-up)")
+    else:
+        typer.echo(
+            f"Processed {summary.frames} frames ({summary.detector_runs} detector runs) "
+            f"in {summary.elapsed_s:.1f}s = {summary.fps:.1f} FPS"
+        )
     if summary.alerts:
         for kind, count in sorted(summary.alerts.items()):
             typer.echo(f"  {kind}: {count} alert(s)")
@@ -90,6 +93,7 @@ def run(
     crowd_min: Annotated[
         int | None, typer.Option(help="Override the whole-frame crowd threshold.")
     ] = None,
+    zones: Annotated[bool, typer.Option(help="Use the polygon zones from the config.")] = True,
     max_frames: Annotated[int | None, typer.Option(help="Stop after N frames.")] = None,
     db: DbOpt = Path("outputs/events.db"),
     snapshots: SnapshotOpt = Path("outputs/snapshots"),
@@ -104,6 +108,8 @@ def run(
     cfg = _rules_config(config)
     if crowd_min is not None:
         cfg.crowd.min_persons = crowd_min
+    if not zones:
+        cfg.crowd.zones = []
     video = open_source(source)
     if video.is_still:
         typer.echo("Still image: time-based persistence is disabled for this run.")
