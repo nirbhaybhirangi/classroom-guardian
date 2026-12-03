@@ -1,0 +1,52 @@
+{
+  "environment": {
+    "python": "3.13.2",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "processor": "Intel64 Family 6 Model 186 Stepping 3, GenuineIntel",
+    "torch": "2.15.0+cpu",
+    "torch_threads": 10,
+    "ultralytics": "8.4.225"
+  },
+  "settings": {
+    "weights": "yolov8n.pt",
+    "imgsz": 640,
+    "runs": 50,
+    "warmup": 10,
+    "image": "bus.jpg",
+    "image_size": [
+      810,
+      1080
+    ],
+    "device": "cpu"
+  },
+  "detector": {
+    "mean_ms": 362.51,
+    "median_ms": 221.22,
+    "p95_ms": 887.92,
+    "fps": 2.76,
+    "ultralytics_stage_mean_ms": {
+      "preprocess": 9.66,
+      "inference": 346.4,
+      "postprocess": 4.41
+    }
+  },
+  "pipeline": [
+    {
+      "detect_every": 1,
+      "frames": 50,
+      "fps": 6.2
+    },
+    {
+      "detect_every": 3,
+      "frames": 50,
+      "fps": 19.85
+    }
+  ],
+  "audio": {
+    "audio_seconds": 60.0,
+    "sample_rate": 16000,
+    "windows": 239,
+    "elapsed_s": 0.0292,
+    "realtime_factor": 2053.2
+  }
+}
